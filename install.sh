@@ -781,6 +781,7 @@ LOG_MAX_LINES="${LOG_MAX_LINES:-1000}"
 log() {
     local level="$1"
     local message="$2"
+    [[ "$level" != "ERROR" && "$level" != "RESTART" ]] && return
     local ts
     ts=$(date '+%Y-%m-%d %H:%M:%S')
     echo "[$ts] [$level] $message" >> "$LOG"
